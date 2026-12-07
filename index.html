@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Builder | Shalini Gupta</title>
+<meta name="description" content="Build a clean, ATS-friendly resume in your browser. Live A4 preview, three templates, autosave and one-click PDF export. No sign-up.">
+<meta property="og:title" content="Resume Builder">
+<meta property="og:description" content="Live preview, three templates, autosave and PDF export. Your data stays in your browser.">
+<meta name="theme-color" content="#0b0814">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0814'/%3E%3Crect x='18' y='13' width='28' height='38' rx='4' fill='none' stroke='%23c4b5fd' stroke-width='3'/%3E%3Cpath d='M24 23h16M24 30h16M24 37h10' stroke='%23c4b5fd' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="Resume Builder home">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/></svg></span>
+    <span><b>Resume Builder</b><small>by Shalini Gupta</small></span>
+  </a>
+  <span class="saved" id="saved" aria-live="polite"><i></i>Saved in this browser</span>
+  <nav class="actions" aria-label="Resume actions">
+    <button class="btn ghost" id="btnExample" type="button" title="Load the example resume"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9l-4.7 1.8L12 15.5l-1.8-4.7L5.5 9l4.7-1.3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></svg><span>Example</span></button>
+    <button class="btn ghost" id="btnNew" type="button" title="Start a blank resume"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 12v6M9 15h6"/></svg><span>New</span></button>
+    <button class="btn ghost" id="btnImport" type="button" title="Import a saved .json resume"><svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span>Import</span></button>
+    <button class="btn ghost" id="btnExport" type="button" title="Save your resume as a .json file"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg><span>Save file</span></button>
+    <button class="btn primary" id="btnPdf" type="button"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></svg><span>Download PDF</span></button>
+    <input type="file" id="fileIn" accept="application/json,.json" hidden>
+  </nav>
+</header>
+
+<div class="tabs" role="tablist" aria-label="View">
+  <button role="tab" aria-selected="true" data-view="edit" type="button">Edit</button>
+  <button role="tab" aria-selected="false" data-view="preview" type="button">Preview</button>
+</div>
+
+<main class="app" id="app" data-view="edit">
+  <aside class="editor" id="editor" aria-label="Resume editor">
+    <div class="banner" id="banner" hidden>
+      <p><b>This is an example resume.</b> Edit anything, or start from a blank page.</p>
+      <button class="btn small" id="bannerNew" type="button">Start blank</button>
+      <button class="x" id="bannerX" type="button" aria-label="Dismiss">&times;</button>
+    </div>
+
+    <section class="card design" aria-labelledby="dz">
+      <h2 id="dz">Design</h2>
+      <div class="tpls" role="radiogroup" aria-label="Template" id="tpls"></div>
+      <div class="row">
+        <div class="ctl"><span class="lbl">Accent</span><div class="sw" id="swatches"></div></div>
+      </div>
+      <div class="row two">
+        <label class="ctl"><span class="lbl">Font</span>
+          <select data-design="font" id="fontSel">
+            <option value="inter">Inter (modern sans)</option>
+            <option value="serif">Source Serif (classic)</option>
+            <option value="plex">IBM Plex Sans (technical)</option>
+          </select>
+        </label>
+        <div class="ctl"><span class="lbl">Text size</span>
+          <div class="seg" role="radiogroup" aria-label="Text size" id="sizeSeg">
+            <button type="button" data-size="s" role="radio">S</button><button type="button" data-size="m" role="radio">M</button><button type="button" data-size="l" role="radio">L</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card meter" aria-label="Resume strength">
+      <div class="m-top"><span class="lbl">Resume strength</span><b id="score">0%</b></div>
+      <div class="m-bar"><i id="scoreBar"></i></div>
+      <p class="m-tip" id="tip"></p>
+    </section>
+
+    <div id="panels"></div>
+    <p class="foot">Your resume is stored only in this browser. Use <b>Save file</b> to keep a copy or move it to another device. Made by <a href="https://shalinigupta-portfolio.vercel.app" target="_blank" rel="noopener">Shalini Gupta</a>.</p>
+  </aside>
+
+  <section class="stage" id="stage" aria-label="Live preview">
+    <div class="stage-top">
+      <span class="pill" id="pages">1 page</span>
+      <span class="hint">A4 · live preview</span>
+    </div>
+    <div class="fit" id="fit"><div class="scaler" id="scaler"><article class="page" id="resume"></article></div></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
